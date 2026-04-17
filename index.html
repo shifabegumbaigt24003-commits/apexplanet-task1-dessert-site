@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sweet Treats 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">🍰 Sweet<em>Treats</em></div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#cart">Cart</a>
+      <a href="#billing">Order</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="cart-icon">🛒 <span id="cartCount">0</span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="tag">Handcrafted with love ✨</p>
+    <h1>Life is <em>Sweeter</em><br/>with Dessert</h1>
+    <p>Freshly baked cakes, cupcakes & donuts — made daily, just for you.</p>
+    <a href="#menu" class="btn">Explore Our Menu</a>
+  </div>
+  <div class="hero-img">
+    <div class="blob"></div>
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80" alt="Cake"/>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="sec-head"><p class="tag">Our Specialties</p><h2>Today's Sweet Menu 🍩</h2></div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=400&q=80" alt="Chocolate Cake"/><span class="badge">Best Seller</span></div>
+      <div class="card-body">
+        <h3>Chocolate Dream Cake</h3>
+        <p>Dark chocolate layers with silky ganache frosting & truffle centre.</p>
+        <div class="row"><span class="price">₹499</span><button class="btn" onclick="addToCart('Chocolate Dream Cake',499)">Add to Cart 🛒</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=400&q=80" alt="Cupcakes"/><span class="badge green">New!</span></div>
+      <div class="card-body">
+        <h3>Strawberry Cupcakes</h3>
+        <p>Fluffy vanilla sponge with strawberry buttercream & sprinkles.</p>
+        <div class="row"><span class="price">₹199</span><button class="btn" onclick="addToCart('Strawberry Cupcakes',199)">Add to Cart 🛒</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80" alt="Donuts"/></div>
+      <div class="card-body">
+        <h3>Rainbow Glazed Donuts</h3>
+        <p>Pillowy donuts in pastel rainbow glaze with colorful sprinkles.</p>
+        <div class="row"><span class="price">₹149</span><button class="btn" onclick="addToCart('Rainbow Glazed Donuts',149)">Add to Cart 🛒</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&q=80" alt="Cheesecake"/><span class="badge">Fan Fave</span></div>
+      <div class="card-body">
+        <h3>Blueberry Cheesecake</h3>
+        <p>Creamy NY-style cheesecake on buttery base with blueberry compote.</p>
+        <div class="row"><span class="price">₹399</span><button class="btn" onclick="addToCart('Blueberry Cheesecake',399)">Add to Cart 🛒</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&q=80" alt="Macarons"/><span class="badge green">New!</span></div>
+      <div class="card-body">
+        <h3>French Macarons Box</h3>
+        <p>Almond shells in 6 pastel flavors — rose, pistachio, lemon & more.</p>
+        <div class="row"><span class="price">₹349</span><button class="btn" onclick="addToCart('French Macarons Box',349)">Add to Cart 🛒</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=400&q=80" alt="Cinnamon Roll"/></div>
+      <div class="card-body">
+        <h3>Giant Cinnamon Roll</h3>
+        <p>Warm gooey cinnamon bun drizzled with cream cheese glaze.</p>
+        <div class="row"><span class="price">₹179</span><button class="btn" onclick="addToCart('Giant Cinnamon Roll',179)">Add to Cart 🛒</button></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cart-sec" id="cart">
+  <div class="sec-head"><p class="tag">Your Selections</p><h2>Your Cart 🛒</h2></div>
+  <div class="box">
+    <div id="cartEmpty" class="empty"><span>🍽️</span><p>Your cart is empty!</p></div>
+    <ul id="cartList"></ul>
+    <div id="cartTotal" class="total-row" style="display:none"><span>Total:</span><strong id="totalAmt">₹0</strong></div>
+    <button id="clearBtn" class="btn btn-outline" onclick="clearCart()" style="display:none">Clear Cart 🗑️</button>
+  </div>
+</section>
+
+<section class="billing-sec" id="billing">
+  <div class="sec-head"><p class="tag">Almost There!</p><h2>Billing Details 📋</h2></div>
+  <div class="box form-grid">
+    <div class="fg"><label>Full Name</label><input id="custName" placeholder="e.g. Priya Sharma"/></div>
+    <div class="fg"><label>Email</label><input id="custEmail" placeholder="e.g. priya@email.com"/></div>
+    <div class="fg"><label>Phone</label><input id="custPhone" placeholder="e.g. 9876543210"/></div>
+    <div class="fg"><label>City</label><input id="custCity" placeholder="e.g. Mumbai"/></div>
+    <div class="fg full"><label>Delivery Address</label><textarea id="custAddress" rows="3" placeholder="Full delivery address..."></textarea></div>
+    <div class="fg full"><label>Special Instructions (optional)</label><input id="custNote" placeholder="e.g. No nuts, gift wrap..."/></div>
+    <button class="btn btn-order full" onclick="placeOrder()">🎉 Place My Order!</button>
+  </div>
+</section>
+
+<section class="contact-sec" id="contact">
+  <div class="sec-head"><p class="tag">Say Hello</p><h2>Contact Us 💌</h2></div>
+  <div class="contact-grid">
+    <div class="c-card"><span>📞</span><h4>Call Us</h4><p>+91 98765 43210</p><p>Mon–Sat, 9am–7pm</p></div>
+    <div class="c-card"><span>📧</span><h4>Email Us</h4><p>hello@sweettreats.in</p><p>Reply within 24hrs</p></div>
+    <div class="c-card"><span>📍</span><h4>Visit Us</h4><p>12, Baker St, Bandra</p><p>Mumbai 400050</p></div>
+    <div class="c-card"><span>🕐</span><h4>Store Hours</h4><p>Mon–Sat: 9am–8pm</p><p>Sunday: 10am–6pm</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="logo">🍰 Sweet<em>Treats</em></div><p>Handcrafted happiness, delivered fresh.</p></div>
+    <div><h5>Quick Links</h5><a href="#menu">Menu</a><a href="#cart">Cart</a><a href="#billing">Order</a><a href="#contact">Contact</a></div>
+    <div><h5>Follow Us</h5><p>📸 @sweettreats.in</p><p>👍 Facebook</p></div>
+  </div>
+  <p class="footer-bottom">© 2025 SweetTreats Boutique. Made with 🍰 & love.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
